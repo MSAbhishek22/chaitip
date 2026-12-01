@@ -14,9 +14,9 @@
 <header class="blaze-banner" role="banner">
   <p><strong>BCH BLAZE 2026 · Mainnet Track</strong> — ChaiTip</p>
   <ul>
-    <li><a href="https://docs.google.com/presentation/d/1Yfuk9CJkf4U9M_WukcELhumWgj3Ak6345Ewy8hSp-Hk/edit?usp=sharing" target="_blank" rel="noopener">Project presentation (Widget Factory template)</a></li>
-    <li>GitHub repo: <span class="pending">github.com/MSAbhishek22/chaitip — link added when the repo is published</span></li>
-    <li>EMBER2026 donations: <span class="pending">CashTokens address — added before submission</span></li>
+    <li><a href="https://docs.google.com/presentation/d/1Yfuk9CJkf4U9M_WukcELhumWgj3Ak6345Ewy8hSp-Hk/edit?usp=sharing" target="_blank" rel="noopener">Project presentation</a></li>
+    <li>GitHub repo: <a href="https://github.com/MSAbhishek22/chaitip" target="_blank" rel="noopener">github.com/MSAbhishek22/chaitip</a></li>
+    <li>EMBER2026 donations: <span class="pending">CashTokens address — not yet created; it is made in the builder's own wallet, and this line becomes the address when it exists</span></li>
   </ul>
 </header>
 
@@ -139,6 +139,37 @@
         <li><strong>Connect your wallet.</strong> Paytaca or Selene, via WizardConnect. Nothing to install here.</li>
         <li><strong>Approve one payment.</strong> The tip goes straight to the vendor's address. A ticket receipt proves it on-chain.</li>
       </ol>
+    </section>
+
+    <section class="walk" id="walk" aria-label="One tip, walked">
+      <h2>One tip, walked — ₹10 to Ramesh Chai</h2>
+      <p class="muted">Ramesh Chai is a demo stall (Meerut, testnet). This is the whole journey of one ₹10 tip, driven on the shipped build's own controls on 1 Dec 2026 — including the two places the app says no.</p>
+      <figure>
+        <img src="walk/01-stall.jpg" alt="The Ramesh Chai stall page: the 3D chai glass in the hero and ₹10 picked as the tip" loading="lazy">
+        <figcaption><strong>The stall.</strong> ₹10 is picked — at the rate on screen that is 0.00038847 BCH (38,847 sats). The CoinGecko feed did not answer during this walk, so the app priced it with its own fallback rate and labelled it on the page, instead of quietly inventing a price.</figcaption>
+      </figure>
+      <figure>
+        <img src="walk/02-demo-wallet.jpg" alt="Demo mode after the first tap: a testnet wallet address printed on the page, with the message that it starts empty and must be funded from a faucet" loading="lazy">
+        <figcaption><strong>The first tap does not send.</strong> In demo mode the first tap creates a throwaway testnet wallet — a real address, printed on the page — and stops there: it starts empty, and the app names the faucet before it will move anything.</figcaption>
+      </figure>
+      <figure>
+        <img src="walk/03-amount-refused.jpg" alt="Custom amount set to 0, with the app's refusal: Minimum tip is ₹1" loading="lazy">
+        <figcaption><strong>₹0 is refused before any wallet is touched.</strong> Type 0 as a custom amount and the app answers "Minimum tip is ₹1." The amount guard runs first, in plain words — no wallet, no network, no silent failure.</figcaption>
+      </figure>
+      <figure>
+        <img src="walk/04-verify-refused.jpg" alt="A transaction ID pasted into the verify box, with the app's refusal: this demo stall has no on-chain address yet" loading="lazy">
+        <figcaption><strong>A receipt cannot be checked against nothing.</strong> Paste a transaction ID before the stall has an on-chain address and verification refuses: "This demo stall has no on-chain address yet — tip in demo mode first." It will not pretend to verify a tip it cannot see.</figcaption>
+      </figure>
+      <p class="muted">Where the walk stops, honestly: a completed demo tip needs that wallet funded with testnet BCH from the faucet. The testnet connection never answered from the machine that recorded this walk, so no completed tip is shown here. The last step — send, receipt ticket, coin in the glass — is what a funded wallet produces, and the send itself refuses an empty wallet in code: "Demo wallet is empty (0 sats). Fund it from a BCH testnet faucet first."</p>
+    </section>
+
+    <section class="results" id="results" aria-label="Results">
+      <h2>Results — counted, with the method</h2>
+      <ul>
+        <li><strong>10 of 10 automated tests pass</strong> (node --test, run on the shipped code, 1 Dec 2026). They cover the money math (₹10 = 38,847 sats at the verified rate of ₹25,742 per BCH), amount and stall validation, receipt formatting, and the unsigned tip transaction — which builds, decodes cleanly, and <strong>refuses an unfunded wallet</strong> ("short for this tip + fee"). No test touches the live chain or a real wallet.</li>
+        <li><strong>3 demo stalls</strong> ship in the app — Ramesh Chai, Sharma Ji Ki Chai, Auto Anna — all testnet, all labelled demo on the page.</li>
+        <li><strong>0 tips are claimed.</strong> No mainnet tip has been sent through the live wallet path yet — see Honest limits below.</li>
+      </ul>
     </section>
 
     <section class="demo-stalls" aria-label="Demo stalls">
